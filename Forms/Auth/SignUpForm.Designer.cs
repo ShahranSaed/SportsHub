@@ -228,7 +228,7 @@ namespace SportsHub.Forms.Auth
             this.cmbType.Name = "cmbType";
             this.cmbType.Size = new System.Drawing.Size(440, 31);
             this.cmbType.TabIndex = 2;
-            this.cmbType.SelectedIndexChanged += new System.EventHandler(this.CmbType_SelectedIndexChanged);
+            this.cmbType.SelectedIndexChanged += new System.EventHandler(this.cmbType_SelectedIndexChanged);
             // 
             // lblName
             // 
@@ -473,7 +473,7 @@ namespace SportsHub.Forms.Auth
             this.btnShowPassword.TabIndex = 1;
             this.btnShowPassword.TabStop = false;
             this.btnShowPassword.Text = "SHOW";
-            this.btnShowPassword.Click += new System.EventHandler(this.BtnShowPassword_Click);
+            this.btnShowPassword.Click += new System.EventHandler(this.btnShowPassword_Click);
             // 
             // lblConfirmPassword
             // 
@@ -534,7 +534,7 @@ namespace SportsHub.Forms.Auth
             this.btnCreate.Size = new System.Drawing.Size(440, 48);
             this.btnCreate.TabIndex = 15;
             this.btnCreate.Text = "CREATE ACCOUNT";
-            this.btnCreate.Click += new System.EventHandler(this.BtnCreate_Click);
+            this.btnCreate.Click += new System.EventHandler(this.btnCreate_Click);
             // 
             // btnBack
             // 
@@ -549,7 +549,7 @@ namespace SportsHub.Forms.Auth
             this.btnBack.Size = new System.Drawing.Size(440, 40);
             this.btnBack.TabIndex = 16;
             this.btnBack.Text = "BACK TO LOGIN";
-            this.btnBack.Click += new System.EventHandler(this.BtnBack_Click);
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // SignUpForm
             // 

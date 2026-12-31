@@ -493,7 +493,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnShowPassword.Size = new Size(88, 52);
             this.btnShowPassword.TabStop = false;
             this.btnShowPassword.Text = "SHOW";
-            this.btnShowPassword.Click += new System.EventHandler(this.BtnShowPassword_Click);
+            this.btnShowPassword.Click += new System.EventHandler(this.btnShowPassword_Click);
 
             this.lblConfirmPassword.AutoSize = true;
             this.lblConfirmPassword.BackColor = Color.Transparent;
@@ -543,7 +543,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnCreate.Size = new Size(440, 50);
             this.btnCreate.TabIndex = 5;
             this.btnCreate.Text = "CREATE ADMIN ACCOUNT";
-            this.btnCreate.Click += new System.EventHandler(this.BtnCreate_Click);
+            this.btnCreate.Click += new System.EventHandler(this.btnCreate_Click);
 
             this.lblBottom.BackColor = Color.Transparent;
             this.lblBottom.Font = new Font("Segoe UI", 8);

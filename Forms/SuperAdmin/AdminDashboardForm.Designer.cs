@@ -104,7 +104,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new Size(120, 40);
             this.btnLogout.Text = "LOGOUT";
-            this.btnLogout.Click += new System.EventHandler(this.BtnLogout_Click);
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
 
             // ---------- tabs ----------
             this.tabs.Dock = DockStyle.Fill;
@@ -137,7 +137,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnApprove.ForeColor = Color.White;
             this.btnApprove.Cursor = Cursors.Hand;
             this.btnApprove.Name = "btnApprove";
-            this.btnApprove.Click += new System.EventHandler(this.BtnApprove_Click);
+            this.btnApprove.Click += new System.EventHandler(this.btnApprove_Click);
             this.btnReject.Text = "REJECT";
             this.btnReject.Location = new Point(156, 16);
             this.btnReject.Size = new Size(128, 40);
@@ -146,7 +146,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnReject.ForeColor = Color.White;
             this.btnReject.Cursor = Cursors.Hand;
             this.btnReject.Name = "btnReject";
-            this.btnReject.Click += new System.EventHandler(this.BtnReject_Click);
+            this.btnReject.Click += new System.EventHandler(this.btnReject_Click);
             this.btnSuspend.Text = "SUSPEND";
             this.btnSuspend.Location = new Point(296, 16);
             this.btnSuspend.Size = new Size(128, 40);
@@ -155,7 +155,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnSuspend.ForeColor = Color.White;
             this.btnSuspend.Cursor = Cursors.Hand;
             this.btnSuspend.Name = "btnSuspend";
-            this.btnSuspend.Click += new System.EventHandler(this.BtnSuspend_Click);
+            this.btnSuspend.Click += new System.EventHandler(this.btnSuspend_Click);
             this.btnActivate.Text = "ACTIVATE";
             this.btnActivate.Location = new Point(436, 16);
             this.btnActivate.Size = new Size(128, 40);
@@ -164,7 +164,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnActivate.ForeColor = Color.White;
             this.btnActivate.Cursor = Cursors.Hand;
             this.btnActivate.Name = "btnActivate";
-            this.btnActivate.Click += new System.EventHandler(this.BtnActivate_Click);
+            this.btnActivate.Click += new System.EventHandler(this.btnActivate_Click);
             this.btnRefreshShops.Text = "REFRESH";
             this.btnRefreshShops.Location = new Point(576, 16);
             this.btnRefreshShops.Size = new Size(128, 40);
@@ -173,7 +173,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnRefreshShops.ForeColor = Color.White;
             this.btnRefreshShops.Cursor = Cursors.Hand;
             this.btnRefreshShops.Name = "btnRefreshShops";
-            this.btnRefreshShops.Click += new System.EventHandler(this.BtnRefreshShops_Click);
+            this.btnRefreshShops.Click += new System.EventHandler(this.btnRefreshShops_Click);
             this.gridShops.Name = "gridShops";
             this.gridShops.Location = new Point(16, 72);
             this.gridShops.Size = new Size(1068, 470);
@@ -202,7 +202,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnRefreshCommission.ForeColor = Color.White;
             this.btnRefreshCommission.Cursor = Cursors.Hand;
             this.btnRefreshCommission.Name = "btnRefreshCommission";
-            this.btnRefreshCommission.Click += new System.EventHandler(this.BtnRefreshCommission_Click);
+            this.btnRefreshCommission.Click += new System.EventHandler(this.btnRefreshCommission_Click);
             this.gridCommission.Name = "gridCommission";
             this.gridCommission.Location = new Point(16, 72);
             this.gridCommission.Size = new Size(1068, 470);
@@ -231,7 +231,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnRefreshTopProducts.ForeColor = Color.White;
             this.btnRefreshTopProducts.Cursor = Cursors.Hand;
             this.btnRefreshTopProducts.Name = "btnRefreshTopProducts";
-            this.btnRefreshTopProducts.Click += new System.EventHandler(this.BtnRefreshTopProducts_Click);
+            this.btnRefreshTopProducts.Click += new System.EventHandler(this.btnRefreshTopProducts_Click);
             this.gridTopProducts.Name = "gridTopProducts";
             this.gridTopProducts.Location = new Point(16, 72);
             this.gridTopProducts.Size = new Size(1068, 470);
@@ -260,7 +260,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnRefreshLowRated.ForeColor = Color.White;
             this.btnRefreshLowRated.Cursor = Cursors.Hand;
             this.btnRefreshLowRated.Name = "btnRefreshLowRated";
-            this.btnRefreshLowRated.Click += new System.EventHandler(this.BtnRefreshLowRated_Click);
+            this.btnRefreshLowRated.Click += new System.EventHandler(this.btnRefreshLowRated_Click);
             this.gridLowRated.Name = "gridLowRated";
             this.gridLowRated.Location = new Point(16, 72);
             this.gridLowRated.Size = new Size(1068, 470);
@@ -309,7 +309,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnAddCategory.ForeColor = Color.White;
             this.btnAddCategory.Cursor = Cursors.Hand;
             this.btnAddCategory.Name = "btnAddCategory";
-            this.btnAddCategory.Click += new System.EventHandler(this.BtnAddCategory_Click);
+            this.btnAddCategory.Click += new System.EventHandler(this.btnAddCategory_Click);
             this.btnUpdateCategory.Text = "UPDATE";
             this.btnUpdateCategory.Location = new Point(825, 14);
             this.btnUpdateCategory.Size = new Size(128, 40);
@@ -318,7 +318,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnUpdateCategory.ForeColor = Color.White;
             this.btnUpdateCategory.Cursor = Cursors.Hand;
             this.btnUpdateCategory.Name = "btnUpdateCategory";
-            this.btnUpdateCategory.Click += new System.EventHandler(this.BtnUpdateCategory_Click);
+            this.btnUpdateCategory.Click += new System.EventHandler(this.btnUpdateCategory_Click);
             this.btnDeleteCategory.Text = "DELETE";
             this.btnDeleteCategory.Location = new Point(958, 14);
             this.btnDeleteCategory.Size = new Size(128, 40);
@@ -327,7 +327,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnDeleteCategory.ForeColor = Color.White;
             this.btnDeleteCategory.Cursor = Cursors.Hand;
             this.btnDeleteCategory.Name = "btnDeleteCategory";
-            this.btnDeleteCategory.Click += new System.EventHandler(this.BtnDeleteCategory_Click);
+            this.btnDeleteCategory.Click += new System.EventHandler(this.btnDeleteCategory_Click);
             this.gridCategories.Name = "gridCategories";
             this.gridCategories.Location = new Point(16, 72);
             this.gridCategories.Size = new Size(1068, 470);
@@ -341,7 +341,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.gridCategories.RowHeadersVisible = false;
             this.gridCategories.BackgroundColor = Color.White;
             this.gridCategories.RowTemplate.Height = 30;
-            this.gridCategories.CellClick += new DataGridViewCellEventHandler(this.GridCategories_CellClick);
+            this.gridCategories.CellClick += new DataGridViewCellEventHandler(this.gridCategories_CellClick);
 
             // Review Moderation
             this.tabReviews.BackColor = Color.FromArgb(245, 247, 250);
@@ -358,7 +358,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnDeleteReview.ForeColor = Color.White;
             this.btnDeleteReview.Cursor = Cursors.Hand;
             this.btnDeleteReview.Name = "btnDeleteReview";
-            this.btnDeleteReview.Click += new System.EventHandler(this.BtnDeleteReview_Click);
+            this.btnDeleteReview.Click += new System.EventHandler(this.btnDeleteReview_Click);
             this.btnRefreshReviews.Text = "REFRESH";
             this.btnRefreshReviews.Location = new Point(160, 16);
             this.btnRefreshReviews.Size = new Size(128, 40);
@@ -367,7 +367,7 @@ namespace SportsHub.Forms.SuperAdmin
             this.btnRefreshReviews.ForeColor = Color.White;
             this.btnRefreshReviews.Cursor = Cursors.Hand;
             this.btnRefreshReviews.Name = "btnRefreshReviews";
-            this.btnRefreshReviews.Click += new System.EventHandler(this.BtnRefreshReviews_Click);
+            this.btnRefreshReviews.Click += new System.EventHandler(this.btnRefreshReviews_Click);
             this.gridReviews.Name = "gridReviews";
             this.gridReviews.Location = new Point(16, 72);
             this.gridReviews.Size = new Size(1068, 470);

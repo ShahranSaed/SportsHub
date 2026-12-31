@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using SportsHub.Data;
@@ -45,12 +45,12 @@ namespace SportsHub.Forms.Auth
             if (e.KeyCode == Keys.Enter && btnLogin.Enabled)
             {
                 e.SuppressKeyPress = true;
-                BtnLogin_Click(btnLogin, EventArgs.Empty);
+                btnLogin_Click(btnLogin, EventArgs.Empty);
             }
         }
 
         /// <summary>Toggles password visibility.</summary>
-        private void BtnShowPassword_Click(object sender, EventArgs e)
+        private void btnShowPassword_Click(object sender, EventArgs e)
         {
             passwordVisible = !passwordVisible;
             txtPassword.UseSystemPasswordChar = !passwordVisible;
@@ -58,7 +58,7 @@ namespace SportsHub.Forms.Auth
         }
 
         /// <summary>Opens Sign Up and pre-fills the new email on success.</summary>
-        private void BtnSignUp_Click(object sender, EventArgs e)
+        private void btnSignUp_Click(object sender, EventArgs e)
         {
             using (SignUpForm signUp = new SignUpForm())
             {
@@ -76,7 +76,7 @@ namespace SportsHub.Forms.Auth
         /// Verifies credentials via UserRepository and opens the dashboard
         /// returned by the polymorphic User.CreateDashboard() method.
         /// </summary>
-        private void BtnLogin_Click(object sender, EventArgs e)
+        private void btnLogin_Click(object sender, EventArgs e)
         {
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text;

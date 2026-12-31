@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Net.Mail;
 using System.Windows.Forms;
@@ -38,7 +38,7 @@ namespace SportsHub.Forms.SuperAdmin
             if (e.KeyCode == Keys.Enter && btnCreate.Enabled)
             {
                 e.SuppressKeyPress = true;
-                BtnCreate_Click(btnCreate, EventArgs.Empty);
+                btnCreate_Click(btnCreate, EventArgs.Empty);
             }
         }
 
@@ -46,7 +46,7 @@ namespace SportsHub.Forms.SuperAdmin
         // SHOW / HIDE PASSWORD
         // =========================================
 
-        private void BtnShowPassword_Click(object sender, EventArgs e)
+        private void btnShowPassword_Click(object sender, EventArgs e)
         {
             passwordVisible = !passwordVisible;
 
@@ -101,7 +101,7 @@ namespace SportsHub.Forms.SuperAdmin
         // =========================================
 
         /// <summary>Validates the admin details and creates the initial admin account.</summary>
-        private void BtnCreate_Click(object sender, EventArgs e)
+        private void btnCreate_Click(object sender, EventArgs e)
         {
             string name = txtName.Text.Trim();
             string email = txtEmail.Text.Trim();

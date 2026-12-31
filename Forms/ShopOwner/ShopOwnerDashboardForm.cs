@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -20,7 +20,7 @@ namespace SportsHub.Forms.ShopOwner
         // Product currently selected in the Products grid (0 = new product).
         private int selectedProductId = 0;
 
-        // Monthly net-earnings points drawn by ChartPanel_Paint (chartPanel
+        // Monthly net-earnings points drawn by chartPanel_Paint (chartPanel
         // at the bottom of the Earnings tab; filled by LoadEarningsChart).
         private class MonthlyEarning
         {
@@ -457,7 +457,7 @@ ORDER BY R.CreatedAt DESC;";
         /// New shops start pending admin approval (IsApproved = 0),
         /// exactly like shops created during sign-up.
         /// </summary>
-        private void BtnNewShop_Click(object sender, EventArgs e)
+        private void btnNewShop_Click(object sender, EventArgs e)
         {
             int ownerId = Session.CurrentUser?.UserId ?? 0;
             if (ownerId <= 0)
@@ -581,18 +581,18 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);";
             }
         }
 
-        private void BtnLogout_Click(object sender, EventArgs e)
+        private void btnLogout_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        private void CmbShop_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmbShop_SelectedIndexChanged(object sender, EventArgs e)
         {
             RefreshAllTabs();
         }
 
         /// <summary>Creates a new product for the selected shop.</summary>
-        private void BtnAdd_Click(object sender, EventArgs e)
+        private void btnAdd_Click(object sender, EventArgs e)
         {
             if (!TryValidateProduct(out decimal price, out int stock)) return;
 
@@ -627,7 +627,7 @@ VALUES (@ShopId, @CategoryId, @Name, @Desc, @Price, @Stock, 1);";
         }
 
         /// <summary>Updates the product selected in the Products grid.</summary>
-        private void BtnUpdate_Click(object sender, EventArgs e)
+        private void btnUpdate_Click(object sender, EventArgs e)
         {
             if (selectedProductId <= 0)
             {
@@ -674,7 +674,7 @@ WHERE ProductId = @ProductId AND ShopId = @ShopId;";
         }
 
         /// <summary>Soft delete: IsActive = 0 keeps old OrderItems intact.</summary>
-        private void BtnDelete_Click(object sender, EventArgs e)
+        private void btnDelete_Click(object sender, EventArgs e)
         {
             if (selectedProductId <= 0)
             {
@@ -710,13 +710,13 @@ WHERE ProductId = @ProductId AND ShopId = @ShopId;";
             }
         }
 
-        private void BtnClear_Click(object sender, EventArgs e)
+        private void btnClear_Click(object sender, EventArgs e)
         {
             ClearProductInputs();
         }
 
         /// <summary>Fills the product input fields from the clicked grid row.</summary>
-        private void DgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
             DataGridViewRow row = dgvProducts.Rows[e.RowIndex];
@@ -729,13 +729,13 @@ WHERE ProductId = @ProductId AND ShopId = @ShopId;";
         }
 
         /// <summary>Shows the line items of the currently selected order.</summary>
-        private void DgvOrders_SelectionChanged(object sender, EventArgs e)
+        private void dgvOrders_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvOrders.CurrentRow != null && dgvOrders.CurrentRow.Cells["ShopOrderId"].Value != null)
                 LoadOrderItems(Convert.ToInt32(dgvOrders.CurrentRow.Cells["ShopOrderId"].Value));
         }
 
-        private void BtnRefreshOrders_Click(object sender, EventArgs e)
+        private void btnRefreshOrders_Click(object sender, EventArgs e)
         {
             LoadOrders();
         }
@@ -744,7 +744,7 @@ WHERE ProductId = @ProductId AND ShopId = @ShopId;";
         /// Updates the delivery status of one ShopOrder and keeps the parent
         /// Orders.OrderStatus in sync across all shops in that order.
         /// </summary>
-        private void BtnUpdateOrderStatus_Click(object sender, EventArgs e)
+        private void btnUpdateStatus_Click(object sender, EventArgs e)
         {
             if (dgvOrders.CurrentRow == null || cmbOrderStatus.SelectedItem == null)
             {
@@ -815,13 +815,13 @@ ELSE IF EXISTS (
             }
         }
 
-        private void BtnRefreshStock_Click(object sender, EventArgs e)
+        private void btnRefreshStock_Click(object sender, EventArgs e)
         {
             LoadStockReport();
         }
 
         /// <summary>Refreshes the Customer Reviews tab on demand.</summary>
-        private void BtnRefreshReviews_Click(object sender, EventArgs e)
+        private void btnRefreshReviews_Click(object sender, EventArgs e)
         {
             LoadShopReviews();
         }
@@ -867,7 +867,7 @@ ORDER BY MIN(SO.CreatedAt);";
         /// Pure GDI+ painting — no chart library needed. Heights are
         /// scaled to the largest month; values/labels drawn with text.
         /// </summary>
-        private void ChartPanel_Paint(object sender, PaintEventArgs e)
+        private void chartPanel_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
             using (Font titleFont = new Font("Segoe UI", 10, FontStyle.Bold))
@@ -926,7 +926,7 @@ ORDER BY MIN(SO.CreatedAt);";
         /// Activates a 14-day discount offer for a product and deactivates
         /// any earlier active offer on that same product.
         /// </summary>
-        private void BtnCreateOffer_Click(object sender, EventArgs e)
+        private void btnCreateOffer_Click(object sender, EventArgs e)
         {
             if (!(cmbOfferProduct.SelectedValue is int productId) || string.IsNullOrWhiteSpace(txtOfferTitle.Text))
             {

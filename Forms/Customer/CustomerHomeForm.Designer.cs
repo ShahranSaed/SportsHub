@@ -137,7 +137,7 @@ namespace SportsHub.Forms.Customer
             this.btnLogout.TabIndex = 1;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
-            this.btnLogout.Click += new System.EventHandler(this.BtnLogout_Click);
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // filterPanel
             // 
@@ -260,7 +260,7 @@ namespace SportsHub.Forms.Customer
             this.btnSearch.TabIndex = 8;
             this.btnSearch.Text = "Search / Filter";
             this.btnSearch.UseVisualStyleBackColor = false;
-            this.btnSearch.Click += new System.EventHandler(this.BtnSearch_Click);
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
             // lblSort
             // 
@@ -289,7 +289,7 @@ namespace SportsHub.Forms.Customer
             this.cmbSort.SelectedIndex = 0;
             this.cmbSort.Size = new System.Drawing.Size(200, 29);
             this.cmbSort.TabIndex = 10;
-            this.cmbSort.SelectedIndexChanged += new System.EventHandler(this.CmbSort_SelectedIndexChanged);
+            this.cmbSort.SelectedIndexChanged += new System.EventHandler(this.cmbSort_SelectedIndexChanged);
             // 
             // chkDiscountOnly
             // 
@@ -302,7 +302,7 @@ namespace SportsHub.Forms.Customer
             this.chkDiscountOnly.TabIndex = 11;
             this.chkDiscountOnly.Text = "Discount only";
             this.chkDiscountOnly.UseVisualStyleBackColor = true;
-            this.chkDiscountOnly.CheckedChanged += new System.EventHandler(this.CmbSort_SelectedIndexChanged);
+            this.chkDiscountOnly.CheckedChanged += new System.EventHandler(this.chkDiscountOnly_CheckedChanged);
             // 
             // split
             // 
@@ -351,7 +351,7 @@ namespace SportsHub.Forms.Customer
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvProducts.Size = new System.Drawing.Size(1120, 310);
             this.dgvProducts.TabIndex = 0;
-            this.dgvProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvProducts_CellClick);
+            this.dgvProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellClick);
             // 
             // lblProducts
             // 
@@ -510,7 +510,7 @@ namespace SportsHub.Forms.Customer
             this.btnQtyMinus.TabIndex = 6;
             this.btnQtyMinus.Text = "-";
             this.btnQtyMinus.UseVisualStyleBackColor = false;
-            this.btnQtyMinus.Click += new System.EventHandler(this.BtnQtyMinus_Click);
+            this.btnQtyMinus.Click += new System.EventHandler(this.btnQtyMinus_Click);
             // 
             // btnQtyPlus
             // 
@@ -523,7 +523,7 @@ namespace SportsHub.Forms.Customer
             this.btnQtyPlus.TabIndex = 7;
             this.btnQtyPlus.Text = "+";
             this.btnQtyPlus.UseVisualStyleBackColor = false;
-            this.btnQtyPlus.Click += new System.EventHandler(this.BtnQtyPlus_Click);
+            this.btnQtyPlus.Click += new System.EventHandler(this.btnQtyPlus_Click);
             // 
             // btnRemoveFromCart
             // 
@@ -536,7 +536,7 @@ namespace SportsHub.Forms.Customer
             this.btnRemoveFromCart.TabIndex = 8;
             this.btnRemoveFromCart.Text = "Remove";
             this.btnRemoveFromCart.UseVisualStyleBackColor = false;
-            this.btnRemoveFromCart.Click += new System.EventHandler(this.BtnRemoveFromCart_Click);
+            this.btnRemoveFromCart.Click += new System.EventHandler(this.btnRemoveFromCart_Click);
             // 
             // btnAddToCart
             // 
@@ -550,7 +550,7 @@ namespace SportsHub.Forms.Customer
             this.btnAddToCart.TabIndex = 1;
             this.btnAddToCart.Text = "Add Selected to Cart";
             this.btnAddToCart.UseVisualStyleBackColor = false;
-            this.btnAddToCart.Click += new System.EventHandler(this.BtnAddToCart_Click);
+            this.btnAddToCart.Click += new System.EventHandler(this.btnAddToCart_Click);
             // 
             // btnCheckout
             // 
@@ -564,7 +564,7 @@ namespace SportsHub.Forms.Customer
             this.btnCheckout.TabIndex = 2;
             this.btnCheckout.Text = "Checkout";
             this.btnCheckout.UseVisualStyleBackColor = false;
-            this.btnCheckout.Click += new System.EventHandler(this.BtnCheckout_Click);
+            this.btnCheckout.Click += new System.EventHandler(this.btnCheckout_Click);
             // 
             // tabMyOrders
             // 
@@ -697,7 +697,7 @@ namespace SportsHub.Forms.Customer
             this.dgvRecommended.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvRecommended.Size = new System.Drawing.Size(1096, 143);
             this.dgvRecommended.TabIndex = 0;
-            this.dgvRecommended.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvRecommended_CellClick);
+            this.dgvRecommended.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRecommended_CellClick);
             // 
             // lblRecommended
             // 
@@ -735,7 +735,7 @@ namespace SportsHub.Forms.Customer
             this.btnAddRecommended.TabIndex = 0;
             this.btnAddRecommended.Text = "Add Selected to Cart";
             this.btnAddRecommended.UseVisualStyleBackColor = false;
-            this.btnAddRecommended.Click += new System.EventHandler(this.BtnAddRecommended_Click);
+            this.btnAddRecommended.Click += new System.EventHandler(this.btnAddRecommended_Click);
             // 
             // reviewBar
             // 
@@ -838,7 +838,7 @@ namespace SportsHub.Forms.Customer
             this.btnSubmitReview.TabIndex = 6;
             this.btnSubmitReview.Text = "Submit Review";
             this.btnSubmitReview.UseVisualStyleBackColor = false;
-            this.btnSubmitReview.Click += new System.EventHandler(this.BtnSubmitReview_Click);
+            this.btnSubmitReview.Click += new System.EventHandler(this.btnSubmitReview_Click);
             // 
             // CustomerHomeForm
             // 

@@ -175,7 +175,7 @@ namespace SportsHub.Forms.ShopOwner
             this.cmbShop.Name = "cmbShop";
             this.cmbShop.Size = new System.Drawing.Size(240, 29);
             this.cmbShop.TabIndex = 2;
-            this.cmbShop.SelectedIndexChanged += new System.EventHandler(this.CmbShop_SelectedIndexChanged);
+            this.cmbShop.SelectedIndexChanged += new System.EventHandler(this.cmbShop_SelectedIndexChanged);
             // 
             // btnNewShop
             // 
@@ -189,7 +189,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnNewShop.TabIndex = 4;
             this.btnNewShop.Text = "+ Shop";
             this.btnNewShop.UseVisualStyleBackColor = false;
-            this.btnNewShop.Click += new System.EventHandler(this.BtnNewShop_Click);
+            this.btnNewShop.Click += new System.EventHandler(this.btnNewShop_Click);
             // 
             // btnLogout
             // 
@@ -203,7 +203,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnLogout.TabIndex = 3;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
-            this.btnLogout.Click += new System.EventHandler(this.BtnLogout_Click);
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // tabControl
             // 
@@ -257,7 +257,7 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvProducts.Size = new System.Drawing.Size(240, 150);
             this.dgvProducts.TabIndex = 0;
-            this.dgvProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvProducts_CellClick);
+            this.dgvProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellClick);
             this.dgvProducts.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellContentClick);
             // 
             // formPanel
@@ -401,7 +401,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnAdd.TabIndex = 10;
             this.btnAdd.Text = "Add";
             this.btnAdd.UseVisualStyleBackColor = false;
-            this.btnAdd.Click += new System.EventHandler(this.BtnAdd_Click);
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnUpdate
             // 
@@ -415,7 +415,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnUpdate.TabIndex = 11;
             this.btnUpdate.Text = "Update";
             this.btnUpdate.UseVisualStyleBackColor = false;
-            this.btnUpdate.Click += new System.EventHandler(this.BtnUpdate_Click);
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
             // btnDelete
             // 
@@ -429,7 +429,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnDelete.TabIndex = 12;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = false;
-            this.btnDelete.Click += new System.EventHandler(this.BtnDelete_Click);
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnClear
             // 
@@ -443,7 +443,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnClear.TabIndex = 13;
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
-            this.btnClear.Click += new System.EventHandler(this.BtnClear_Click);
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // tabOrders
             // 
@@ -502,7 +502,7 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvOrders.Size = new System.Drawing.Size(150, 71);
             this.dgvOrders.TabIndex = 0;
-            this.dgvOrders.SelectionChanged += new System.EventHandler(this.DgvOrders_SelectionChanged);
+            this.dgvOrders.SelectionChanged += new System.EventHandler(this.dgvOrders_SelectionChanged);
             // 
             // itemsPanel
             // 
@@ -607,7 +607,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnUpdateStatus.TabIndex = 2;
             this.btnUpdateStatus.Text = "Update Status";
             this.btnUpdateStatus.UseVisualStyleBackColor = false;
-            this.btnUpdateStatus.Click += new System.EventHandler(this.BtnUpdateOrderStatus_Click);
+            this.btnUpdateStatus.Click += new System.EventHandler(this.btnUpdateStatus_Click);
             // 
             // btnRefreshOrders
             // 
@@ -620,7 +620,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnRefreshOrders.TabIndex = 3;
             this.btnRefreshOrders.Text = "Refresh";
             this.btnRefreshOrders.UseVisualStyleBackColor = false;
-            this.btnRefreshOrders.Click += new System.EventHandler(this.BtnRefreshOrders_Click);
+            this.btnRefreshOrders.Click += new System.EventHandler(this.btnRefreshOrders_Click);
             // 
             // tabStock
             // 
@@ -710,7 +710,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnRefreshStock.TabIndex = 2;
             this.btnRefreshStock.Text = "Check Stock";
             this.btnRefreshStock.UseVisualStyleBackColor = false;
-            this.btnRefreshStock.Click += new System.EventHandler(this.BtnRefreshStock_Click);
+            this.btnRefreshStock.Click += new System.EventHandler(this.btnRefreshStock_Click);
             // 
             // tabEarnings
             // 
@@ -792,7 +792,7 @@ namespace SportsHub.Forms.ShopOwner
             this.chartPanel.Name = "chartPanel";
             this.chartPanel.Size = new System.Drawing.Size(1172, 170);
             this.chartPanel.TabIndex = 2;
-            this.chartPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.ChartPanel_Paint);
+            this.chartPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.chartPanel_Paint);
             // 
             // tabOffers
             // 
@@ -933,7 +933,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnCreateOffer.TabIndex = 6;
             this.btnCreateOffer.Text = "Activate Offer";
             this.btnCreateOffer.UseVisualStyleBackColor = false;
-            this.btnCreateOffer.Click += new System.EventHandler(this.BtnCreateOffer_Click);
+            this.btnCreateOffer.Click += new System.EventHandler(this.btnCreateOffer_Click);
             // 
             // tabReviews
             // 
@@ -1008,7 +1008,7 @@ namespace SportsHub.Forms.ShopOwner
             this.btnRefreshReviews.TabIndex = 1;
             this.btnRefreshReviews.Text = "Refresh Reviews";
             this.btnRefreshReviews.UseVisualStyleBackColor = false;
-            this.btnRefreshReviews.Click += new System.EventHandler(this.BtnRefreshReviews_Click);
+            this.btnRefreshReviews.Click += new System.EventHandler(this.btnRefreshReviews_Click);
             // 
             // ShopOwnerDashboardForm
             // 

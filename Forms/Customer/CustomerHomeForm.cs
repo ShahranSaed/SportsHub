@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -474,21 +474,28 @@ ORDER BY R.CreatedAt DESC;";
 
         // ---------------- Event handlers ----------------
 
-        private void BtnLogout_Click(object sender, EventArgs e)
+        private void btnLogout_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        private void BtnSearch_Click(object sender, EventArgs e)
+        private void btnSearch_Click(object sender, EventArgs e)
         {
             LoadProducts();
         }
 
         /// <summary>Sort dropdown / Discount-only checkbox changed: reload products immediately.</summary>
-        private void CmbSort_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmbSort_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (DesignMode) return;
             LoadProducts();
+        }
+
+        // Checkbox has its own conventionally-named handler (so double-clicking
+        // it in the Designer navigates here); it shares the reload logic above.
+        private void chkDiscountOnly_CheckedChanged(object sender, EventArgs e)
+        {
+            cmbSort_SelectedIndexChanged(sender, e);
         }
 
         // ---------------- product images & details popup ----------------
@@ -547,12 +554,12 @@ ORDER BY R.CreatedAt DESC;";
                     GetCategoryImage(Convert.ToString(row.Cells["CategoryName"].Value));
         }
 
-        private void DgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             ShowDetailsIfImageClicked(dgvProducts, e);
         }
 
-        private void DgvRecommended_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvRecommended_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             ShowDetailsIfImageClicked(dgvRecommended, e);
         }
@@ -698,7 +705,7 @@ ELSE
         }
 
         /// <summary>Adds the selected RECOMMENDED product to the cart (same upsert as the main grid).</summary>
-        private void BtnAddRecommended_Click(object sender, EventArgs e)
+        private void btnAddRecommended_Click(object sender, EventArgs e)
         {
             int userId = Session.CurrentUser?.UserId ?? 0;
             if (userId <= 0 || dgvRecommended.CurrentRow == null)
@@ -735,7 +742,7 @@ ELSE
         }
 
         /// <summary>Adds the selected product to the cart (or increments its quantity).</summary>
-        private void BtnAddToCart_Click(object sender, EventArgs e)
+        private void btnAddToCart_Click(object sender, EventArgs e)
         {
             int userId = Session.CurrentUser?.UserId ?? 0;
             if (userId <= 0 || dgvProducts.CurrentRow == null)
@@ -848,11 +855,11 @@ ELSE
             }
         }
 
-        private void BtnQtyPlus_Click(object sender, EventArgs e) => ChangeSelectedCartQuantity(1);
-        private void BtnQtyMinus_Click(object sender, EventArgs e) => ChangeSelectedCartQuantity(-1);
+        private void btnQtyPlus_Click(object sender, EventArgs e) => ChangeSelectedCartQuantity(1);
+        private void btnQtyMinus_Click(object sender, EventArgs e) => ChangeSelectedCartQuantity(-1);
 
         /// <summary>Removes the selected line from the cart completely.</summary>
-        private void BtnRemoveFromCart_Click(object sender, EventArgs e)
+        private void btnRemoveFromCart_Click(object sender, EventArgs e)
         {
             int userId = Session.CurrentUser?.UserId ?? 0;
             int cartItemId = SelectedCartItemId();
@@ -887,7 +894,7 @@ ELSE
         /// Active offers are applied as line discounts using OfferService so the
         /// computed LineTotal column matches the total shown in the cart.
         /// </summary>
-        private void BtnCheckout_Click(object sender, EventArgs e)
+        private void btnCheckout_Click(object sender, EventArgs e)
         {
             int userId = Session.CurrentUser?.UserId ?? 0;
             if (userId <= 0) return;
@@ -1078,7 +1085,7 @@ WHERE ProductId = @ProductId AND StockQuantity >= @Qty;";
         /// Submits or updates the customer's rating/comment for a product.
         /// One review per (customer, product) is kept to avoid duplicates.
         /// </summary>
-        private void BtnSubmitReview_Click(object sender, EventArgs e)
+        private void btnSubmitReview_Click(object sender, EventArgs e)
         {
             int userId = Session.CurrentUser?.UserId ?? 0;
             if (userId <= 0 || !(cmbReviewProduct.SelectedValue is int productId))

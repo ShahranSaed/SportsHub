@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -216,23 +216,23 @@ ORDER BY R.CreatedAt DESC;";
 
         // ---------- event handlers ----------
 
-        private void BtnLogout_Click(object sender, EventArgs e)
+        private void btnLogout_Click(object sender, EventArgs e)
         {
             if (UiMessages.Confirm("Do you want to log out?", "Logout"))
                 Close();
         }
 
-        private void BtnApprove_Click(object sender, EventArgs e) { ChangeApproval(true); }
-        private void BtnReject_Click(object sender, EventArgs e) { ChangeApproval(false); }
-        private void BtnSuspend_Click(object sender, EventArgs e) { ChangeActive(false); }
-        private void BtnActivate_Click(object sender, EventArgs e) { ChangeActive(true); }
-        private void BtnRefreshShops_Click(object sender, EventArgs e) { LoadShops(); }
-        private void BtnRefreshCommission_Click(object sender, EventArgs e) { LoadCommissionReport(); }
-        private void BtnRefreshTopProducts_Click(object sender, EventArgs e) { LoadTopProducts(); }
-        private void BtnRefreshLowRated_Click(object sender, EventArgs e) { LoadLowRatedShops(); }
-        private void BtnRefreshReviews_Click(object sender, EventArgs e) { LoadReviews(); }
+        private void btnApprove_Click(object sender, EventArgs e) { ChangeApproval(true); }
+        private void btnReject_Click(object sender, EventArgs e) { ChangeApproval(false); }
+        private void btnSuspend_Click(object sender, EventArgs e) { ChangeActive(false); }
+        private void btnActivate_Click(object sender, EventArgs e) { ChangeActive(true); }
+        private void btnRefreshShops_Click(object sender, EventArgs e) { LoadShops(); }
+        private void btnRefreshCommission_Click(object sender, EventArgs e) { LoadCommissionReport(); }
+        private void btnRefreshTopProducts_Click(object sender, EventArgs e) { LoadTopProducts(); }
+        private void btnRefreshLowRated_Click(object sender, EventArgs e) { LoadLowRatedShops(); }
+        private void btnRefreshReviews_Click(object sender, EventArgs e) { LoadReviews(); }
 
-        private void GridCategories_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void gridCategories_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
             DataGridViewRow row = gridCategories.Rows[e.RowIndex];
@@ -241,7 +241,7 @@ ORDER BY R.CreatedAt DESC;";
             txtCategoryDesc.Text = row.Cells["Description"].Value?.ToString();
         }
 
-        private void BtnAddCategory_Click(object sender, EventArgs e)
+        private void btnAddCategory_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtCategoryName.Text))
             {
@@ -275,7 +275,7 @@ VALUES (@Name, @Desc, 1);";
             }
         }
 
-        private void BtnUpdateCategory_Click(object sender, EventArgs e)
+        private void btnUpdateCategory_Click(object sender, EventArgs e)
         {
             if (selectedCategoryId <= 0 || string.IsNullOrWhiteSpace(txtCategoryName.Text))
             {
@@ -314,7 +314,7 @@ WHERE CategoryId = @Id;";
         /// keep their CategoryId, so order history stays intact.
         /// (The admin grid still shows inactive rows, marked IsActive = 0.)
         /// </summary>
-        private void BtnDeleteCategory_Click(object sender, EventArgs e)
+        private void btnDeleteCategory_Click(object sender, EventArgs e)
         {
             if (selectedCategoryId <= 0)
             {
@@ -349,7 +349,7 @@ WHERE CategoryId = @Id;";
             }
         }
 
-        private void BtnDeleteReview_Click(object sender, EventArgs e)
+        private void btnDeleteReview_Click(object sender, EventArgs e)
         {
             if (gridReviews.CurrentRow == null) return;
             int reviewId = Convert.ToInt32(gridReviews.CurrentRow.Cells["ReviewId"].Value);

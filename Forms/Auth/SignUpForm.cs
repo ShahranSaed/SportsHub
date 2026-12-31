@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -30,7 +30,7 @@ namespace SportsHub.Forms.Auth
 
             // cmbType.SelectedIndexChanged is wired in the Designer
             // (SignUpForm.Designer.cs) so clicking cmbType in the
-            // Designer navigates straight to CmbType_SelectedIndexChanged.
+            // Designer navigates straight to cmbType_SelectedIndexChanged.
         }
 
         /// <summary>Shows a coloured status line below the form fields.</summary>
@@ -170,7 +170,7 @@ VALUES (@OwnerId, @ShopName, @Description, @Address, @Phone, @Email, 0, 1);";
         // ---------- events ----------
 
         /// <summary>Shows or hides the extra shop fields when account type changes.</summary>
-        private void CmbType_SelectedIndexChanged(object sender, EventArgs e)
+        private void cmbType_SelectedIndexChanged(object sender, EventArgs e)
         {
             shopPanel.Visible = IsShopOwner();
             ShowStatus("", Color.Silver);
@@ -182,12 +182,12 @@ VALUES (@OwnerId, @ShopName, @Description, @Address, @Phone, @Email, 0, 1);";
             if (e.KeyCode == Keys.Enter && btnCreate.Enabled)
             {
                 e.SuppressKeyPress = true;
-                BtnCreate_Click(btnCreate, EventArgs.Empty);
+                btnCreate_Click(btnCreate, EventArgs.Empty);
             }
         }
 
         /// <summary>Toggles visibility of both password boxes.</summary>
-        private void BtnShowPassword_Click(object sender, EventArgs e)
+        private void btnShowPassword_Click(object sender, EventArgs e)
         {
             passwordVisible = !passwordVisible;
 
@@ -197,13 +197,13 @@ VALUES (@OwnerId, @ShopName, @Description, @Address, @Phone, @Email, 0, 1);";
             btnShowPassword.Text = passwordVisible ? "HIDE" : "SHOW";
         }
 
-        private void BtnBack_Click(object sender, EventArgs e)
+        private void btnBack_Click(object sender, EventArgs e)
         {
             Close();
         }
 
         /// <summary>Validates all fields and creates the account in the database.</summary>
-        private void BtnCreate_Click(object sender, EventArgs e)
+        private void btnCreate_Click(object sender, EventArgs e)
         {
             string name = txtName.Text.Trim();
             string email = txtEmail.Text.Trim();

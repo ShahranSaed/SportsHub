@@ -249,7 +249,7 @@ namespace SportsHub.Forms.Auth
             this.btnShowPassword.Size = new Size(88, 52);
             this.btnShowPassword.TabStop = false;
             this.btnShowPassword.Text = "SHOW";
-            this.btnShowPassword.Click += new System.EventHandler(this.BtnShowPassword_Click);
+            this.btnShowPassword.Click += new System.EventHandler(this.btnShowPassword_Click);
 
             this.lblStatus.AutoSize = false;
             this.lblStatus.BackColor = Color.Transparent;
@@ -273,7 +273,7 @@ namespace SportsHub.Forms.Auth
             this.btnLogin.Size = new Size(440, 50);
             this.btnLogin.TabIndex = 2;
             this.btnLogin.Text = "LOGIN";
-            this.btnLogin.Click += new System.EventHandler(this.BtnLogin_Click);
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
 
             this.btnSignUp.BorderRadius = 10;
             this.btnSignUp.Cursor = Cursors.Hand;
@@ -286,7 +286,7 @@ namespace SportsHub.Forms.Auth
             this.btnSignUp.Size = new Size(440, 42);
             this.btnSignUp.TabIndex = 3;
             this.btnSignUp.Text = "CREATE A NEW ACCOUNT";
-            this.btnSignUp.Click += new System.EventHandler(this.BtnSignUp_Click);
+            this.btnSignUp.Click += new System.EventHandler(this.btnSignUp_Click);
 
             // 
             // LoginForm
