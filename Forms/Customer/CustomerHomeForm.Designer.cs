@@ -32,6 +32,7 @@ namespace SportsHub.Forms.Customer
             this.topBar = new System.Windows.Forms.Panel();
             this.lblUser = new System.Windows.Forms.Label();
             this.btnLogout = new System.Windows.Forms.Button();
+            this.btnPrintInvoice = new System.Windows.Forms.Button();
             this.filterPanel = new System.Windows.Forms.Panel();
             this.lblSearch = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
@@ -845,6 +846,7 @@ namespace SportsHub.Forms.Customer
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(18)))), ((int)(((byte)(28)))));
             this.ClientSize = new System.Drawing.Size(1120, 720);
+            this.Controls.Add(this.btnPrintInvoice);
             this.Controls.Add(this.split);
             this.Controls.Add(this.filterPanel);
             this.Controls.Add(this.topBar);
@@ -854,6 +856,21 @@ namespace SportsHub.Forms.Customer
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "SportsHub | Customer Home";
             this.Load += new System.EventHandler(this.CustomerHomeForm_Load);
+            // 
+            // btnPrintInvoice
+            // 
+            this.btnPrintInvoice.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnPrintInvoice.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(123)))), ((int)(((byte)(160)))));
+            this.btnPrintInvoice.Enabled = false;
+            this.btnPrintInvoice.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrintInvoice.ForeColor = System.Drawing.Color.White;
+            this.btnPrintInvoice.Location = new System.Drawing.Point(985, 652);
+            this.btnPrintInvoice.Name = "btnPrintInvoice";
+            this.btnPrintInvoice.Size = new System.Drawing.Size(120, 32);
+            this.btnPrintInvoice.TabIndex = 99;
+            this.btnPrintInvoice.Text = "Print Invoice";
+            this.btnPrintInvoice.UseVisualStyleBackColor = false;
+            this.btnPrintInvoice.Click += new System.EventHandler(this.btnPrintInvoice_Click);
             this.topBar.ResumeLayout(false);
             this.topBar.PerformLayout();
             this.filterPanel.ResumeLayout(false);
@@ -887,6 +904,7 @@ namespace SportsHub.Forms.Customer
         private Panel topBar;
         private Label lblUser;
         private Button btnLogout;
+        private Button btnPrintInvoice;
         private Panel filterPanel;
         private Label lblSearch;
         private TextBox txtSearch;

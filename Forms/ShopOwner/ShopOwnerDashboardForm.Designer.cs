@@ -76,6 +76,7 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvStock = new System.Windows.Forms.DataGridView();
             this.stockBar = new System.Windows.Forms.Panel();
             this.lblThreshold = new System.Windows.Forms.Label();
+            this.lblLowStockAlert = new System.Windows.Forms.Label();
             this.numThreshold = new System.Windows.Forms.NumericUpDown();
             this.btnRefreshStock = new System.Windows.Forms.Button();
             this.tabEarnings = new System.Windows.Forms.TabPage();
@@ -668,10 +669,11 @@ namespace SportsHub.Forms.ShopOwner
             this.stockBar.Controls.Add(this.lblThreshold);
             this.stockBar.Controls.Add(this.numThreshold);
             this.stockBar.Controls.Add(this.btnRefreshStock);
+            this.stockBar.Controls.Add(this.lblLowStockAlert);
             this.stockBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.stockBar.Location = new System.Drawing.Point(0, 0);
             this.stockBar.Name = "stockBar";
-            this.stockBar.Size = new System.Drawing.Size(1172, 54);
+            this.stockBar.Size = new System.Drawing.Size(1172, 84);
             this.stockBar.TabIndex = 1;
             // 
             // lblThreshold
@@ -713,6 +715,17 @@ namespace SportsHub.Forms.ShopOwner
             this.btnRefreshStock.Text = "Check Stock";
             this.btnRefreshStock.UseVisualStyleBackColor = false;
             this.btnRefreshStock.Click += new System.EventHandler(this.btnRefreshStock_Click);
+            // 
+            // lblLowStockAlert
+            // 
+            this.lblLowStockAlert.AutoSize = true;
+            this.lblLowStockAlert.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblLowStockAlert.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(160)))), ((int)(((byte)(60)))));
+            this.lblLowStockAlert.Location = new System.Drawing.Point(16, 56);
+            this.lblLowStockAlert.Name = "lblLowStockAlert";
+            this.lblLowStockAlert.Size = new System.Drawing.Size(0, 23);
+            this.lblLowStockAlert.TabIndex = 3;
+            this.lblLowStockAlert.Text = "";
             // 
             // tabEarnings
             // 
@@ -1106,6 +1119,7 @@ namespace SportsHub.Forms.ShopOwner
         private Label lblThreshold;
         private NumericUpDown numThreshold;
         private Button btnRefreshStock;
+        private Label lblLowStockAlert;
         private DataGridView dgvStock;
         private TabPage tabEarnings;
         private Panel summary;

@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.IO;
 using System.Drawing;
+using System.Drawing.Printing;
+using System.IO;
+using System.Text;
 using System.Windows.Forms;
 using SportsHub.Data;
 using SportsHub.Helpers;
@@ -21,6 +23,12 @@ namespace SportsHub.Forms.Customer
         // by the .csproj Content items), cached: filename -> image (or null).
         private readonly Dictionary<string, Image> categoryImages =
             new Dictionary<string, Image>();
+
+        // Printable invoice for the most recent successful checkout.
+        // Filled in BtnCheckout_Click just before COMMIT; printed by
+        // PrintInvoice() (PrintPreviewDialog -> Print). Null until the
+        // first order of this session, so the menu item stays disabled.
+        private string invoiceText;
 
         public CustomerHomeForm()
         {
@@ -930,7 +938,7 @@ ELSE
                             // simultaneous checkouts cannot both pass the stock
                             // check below and oversell the same product.
                             const string cartSql = @"
-SELECT CI.ProductId, CI.Quantity, P.ShopId, P.Price, P.StockQuantity
+SELECT CI.ProductId, CI.Quantity, P.ShopId, P.ProductName, P.Price, P.StockQuantity
 FROM dbo.CartItems CI WITH (UPDLOCK)
 INNER JOIN dbo.Products P WITH (UPDLOCK) ON CI.ProductId = P.ProductId
 WHERE CI.UserId = @UserId;";
@@ -1061,11 +1069,17 @@ WHERE ProductId = @ProductId AND StockQuantity >= @Qty;";
                                 cmd.ExecuteNonQuery();
                             }
 
+                            // 7. Build the printable invoice BEFORE commit-info is
+                            // lost (cart rows are cleared by the commit below).
+                            invoiceText = BuildInvoiceText(orderId, cart, shopTotals, subtotal, deliveryCharge);
+                            btnPrintInvoice.Enabled = true;
+
                             tx.Commit();
-                            UiMessages.Info("Order #" + orderId + " placed successfully!", "Checkout");
+                            UiMessages.Info("Order #" + orderId + " placed successfully! Use Print Invoice to preview/print it.", "Checkout");
                             LoadProducts();
                             LoadCart();
                             LoadMyOrders();
+                            LoadRecommended();
                         }
                         catch (Exception ex)
                         {
@@ -1133,6 +1147,93 @@ ELSE
         private void lblCategoryFilter_Click(object sender, EventArgs e)
         {
 
+        }
+
+        // ---------------- printable invoice ----------------
+
+        /// <summary>
+        /// Builds the plain-text invoice for a just-placed order from the
+        /// cart rows read inside the checkout transaction (before commit
+        /// clears the cart). Called in BtnCheckout_Click step 7.
+        /// </summary>
+        private string BuildInvoiceText(
+            int orderId,
+            DataTable cart,
+            Dictionary<int, decimal> shopTotals,
+            decimal subtotal,
+            decimal deliveryCharge)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("==================================================");
+            sb.AppendLine("                 SPORTSHUB — INVOICE");
+            sb.AppendLine("==================================================");
+            sb.AppendLine("Invoice No. : INV-" + orderId.ToString("000000"));
+            sb.AppendLine("Order ID    : #" + orderId);
+            sb.AppendLine("Date        : " + DateTime.Now.ToString("dd MMM yyyy  hh:mm tt"));
+            sb.AppendLine("Customer    : " + (Session.CurrentUser != null ? Session.CurrentUser.FullName : ""));
+            sb.AppendLine("--------------------------------------------------");
+            sb.AppendLine("Items:");
+            // NOTE: cart already carries ProductName from the checkout query
+            // (step 1 of BtnCheckout_Click), and discounts were computed
+            // once into the same DataTable — reuse them, no extra DB hits.
+            DataTable cartView = cart;
+            foreach (DataRow r in cartView.Rows)
+            {
+                string pname = r.Table.Columns.Contains("ProductName")
+                    ? Convert.ToString(r["ProductName"])
+                    : ("Product #" + Convert.ToInt32(r["ProductId"]));
+                int qty = Convert.ToInt32(r["Quantity"]);
+                decimal price = Convert.ToDecimal(r["Price"]);
+                decimal disc = r.Table.Columns.Contains("DiscountAmount")
+                    ? Convert.ToDecimal(r["DiscountAmount"]) : 0m;
+                decimal line = (qty * price) - disc;
+                sb.AppendLine("  " + pname);
+                sb.AppendLine("    " + qty + " x " + price.ToString("N2") +
+                              " BDT" + (disc > 0 ? "  (-" + disc.ToString("N2") + " discount)" : "") +
+                              "  =  " + line.ToString("N2") + " BDT");
+            }
+            sb.AppendLine("--------------------------------------------------");
+            sb.AppendLine("SubTotal        : " + subtotal.ToString("N2") + " BDT");
+            sb.AppendLine("Delivery Charge : " + deliveryCharge.ToString("N2") + " BDT");
+            sb.AppendLine("TOTAL           : " + (subtotal + deliveryCharge).ToString("N2") + " BDT");
+            sb.AppendLine("==================================================");
+            sb.AppendLine("Thank you for shopping with SportsHub!");
+            sb.AppendLine("Delivery will update in My Orders (per-shop status).");
+            sb.AppendLine("==================================================");
+            return sb.ToString();
+        }
+
+        /// <summary>Prints the last invoice via PrintPreviewDialog (Print button inside the preview).</summary>
+        private void btnPrintInvoice_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(invoiceText))
+            {
+                UiMessages.Info("Place an order first — its invoice will appear here.", "Print Invoice");
+                return;
+            }
+            PrintInvoice();
+        }
+
+        private void PrintInvoice()
+        {
+            using (PrintDocument doc = new PrintDocument())
+            using (PrintPreviewDialog preview = new PrintPreviewDialog())
+            {
+                doc.DocumentName = "SportsHub Invoice";
+                doc.PrintPage += (sender, args) =>
+                {
+                    using (Font font = new Font("Consolas", 11))
+                    {
+                        args.Graphics.DrawString(invoiceText, font, Brushes.Black,
+                            args.MarginBounds.Left, args.MarginBounds.Top);
+                    }
+                    args.HasMorePages = false;
+                };
+                preview.Document = doc;
+                preview.Width = 900;
+                preview.Height = 700;
+                preview.ShowDialog(this);
+            }
         }
     }
 }

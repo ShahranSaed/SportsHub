@@ -278,6 +278,21 @@ ORDER BY P.StockQuantity ASC;";
                         DataTable dt = new DataTable();
                         da.Fill(dt);
                         dgvStock.DataSource = dt;
+
+                        // Visible alert banner (demo requirement): count products at
+                        // or below the threshold and shout it in the bar. The grid
+                        // above already marks each row LOW STOCK/OK; this label is
+                        // the firing alarm when the list is non-empty.
+                        int lowCount = 0;
+                        foreach (DataRow row in dt.Rows)
+                        {
+                            if (Convert.ToString(row["StockStatus"]) == "LOW STOCK")
+                                lowCount++;
+                        }
+                        lblLowStockAlert.Text = lowCount > 0
+                            ? "⚠ LOW STOCK ALERT: " + lowCount + " product(s) at or below " +
+                              (int)numThreshold.Value + " pcs — order more stock!"
+                            : "✓ All products are above the low-stock threshold.";
                     }
                 }
             }
