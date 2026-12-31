@@ -134,5 +134,15 @@ namespace SportsHub.Forms.Auth
             Show();
             txtEmail.Focus();
         }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblEmail_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -212,6 +212,7 @@ namespace SportsHub.Forms.Auth
             this.lblType.Size = new System.Drawing.Size(104, 20);
             this.lblType.TabIndex = 1;
             this.lblType.Text = "Account Type";
+            this.lblType.Click += new System.EventHandler(this.lblType_Click);
             // 
             // cmbType
             // 
@@ -274,6 +275,7 @@ namespace SportsHub.Forms.Auth
             this.lblEmail.Size = new System.Drawing.Size(158, 20);
             this.lblEmail.TabIndex = 5;
             this.lblEmail.Text = "Email (your Login ID)";
+            this.lblEmail.Click += new System.EventHandler(this.lblEmail_Click);
             // 
             // txtEmail
             // 

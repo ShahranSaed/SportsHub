@@ -30,13 +30,13 @@ namespace SportsHub.Forms.ShopOwner
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
             this.topBar = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblShop = new System.Windows.Forms.Label();
@@ -166,6 +166,7 @@ namespace SportsHub.Forms.ShopOwner
             this.lblShop.Size = new System.Drawing.Size(56, 23);
             this.lblShop.TabIndex = 1;
             this.lblShop.Text = "Shop:";
+            this.lblShop.Click += new System.EventHandler(this.lblShop_Click);
             // 
             // cmbShop
             // 
@@ -176,20 +177,6 @@ namespace SportsHub.Forms.ShopOwner
             this.cmbShop.Size = new System.Drawing.Size(240, 29);
             this.cmbShop.TabIndex = 2;
             this.cmbShop.SelectedIndexChanged += new System.EventHandler(this.cmbShop_SelectedIndexChanged);
-            // 
-            // btnNewShop
-            // 
-            this.btnNewShop.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.btnNewShop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(78)))), ((int)(((byte)(98)))));
-            this.btnNewShop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNewShop.ForeColor = System.Drawing.Color.White;
-            this.btnNewShop.Location = new System.Drawing.Point(960, 15);
-            this.btnNewShop.Name = "btnNewShop";
-            this.btnNewShop.Size = new System.Drawing.Size(88, 32);
-            this.btnNewShop.TabIndex = 4;
-            this.btnNewShop.Text = "+ Shop";
-            this.btnNewShop.UseVisualStyleBackColor = false;
-            this.btnNewShop.Click += new System.EventHandler(this.btnNewShop_Click);
             // 
             // btnLogout
             // 
@@ -204,6 +191,20 @@ namespace SportsHub.Forms.ShopOwner
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // btnNewShop
+            // 
+            this.btnNewShop.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnNewShop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(78)))), ((int)(((byte)(98)))));
+            this.btnNewShop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNewShop.ForeColor = System.Drawing.Color.White;
+            this.btnNewShop.Location = new System.Drawing.Point(960, 15);
+            this.btnNewShop.Name = "btnNewShop";
+            this.btnNewShop.Size = new System.Drawing.Size(88, 32);
+            this.btnNewShop.TabIndex = 4;
+            this.btnNewShop.Text = "+ Shop";
+            this.btnNewShop.UseVisualStyleBackColor = false;
+            this.btnNewShop.Click += new System.EventHandler(this.btnNewShop_Click);
             // 
             // tabControl
             // 
@@ -239,23 +240,23 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvProducts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvProducts.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(29)))), ((int)(((byte)(43)))));
             this.dgvProducts.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            this.dgvProducts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.White;
+            this.dgvProducts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvProducts.ColumnHeadersHeight = 30;
             this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvProducts.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvProducts.EnableHeadersVisualStyles = false;
             this.dgvProducts.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(54)))), ((int)(((byte)(77)))));
-            this.dgvProducts.Location = new System.Drawing.Point(0, 0);
+            this.dgvProducts.Location = new System.Drawing.Point(0, 144);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.ReadOnly = true;
             this.dgvProducts.RowHeadersVisible = false;
             this.dgvProducts.RowHeadersWidth = 51;
             this.dgvProducts.RowTemplate.Height = 28;
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProducts.Size = new System.Drawing.Size(240, 150);
+            this.dgvProducts.Size = new System.Drawing.Size(1172, 500);
             this.dgvProducts.TabIndex = 0;
             this.dgvProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellClick);
             this.dgvProducts.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellContentClick);
@@ -388,6 +389,7 @@ namespace SportsHub.Forms.ShopOwner
             this.txtDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtDescription.Size = new System.Drawing.Size(906, 42);
             this.txtDescription.TabIndex = 9;
+            this.txtDescription.TextChanged += new System.EventHandler(this.txtDescription_TextChanged);
             // 
             // btnAdd
             // 
@@ -459,7 +461,7 @@ namespace SportsHub.Forms.ShopOwner
             // orderSplit
             // 
             this.orderSplit.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.orderSplit.Location = new System.Drawing.Point(0, 0);
+            this.orderSplit.Location = new System.Drawing.Point(0, 58);
             this.orderSplit.Name = "orderSplit";
             this.orderSplit.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -472,8 +474,8 @@ namespace SportsHub.Forms.ShopOwner
             // 
             this.orderSplit.Panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(14)))), ((int)(((byte)(18)))), ((int)(((byte)(28)))));
             this.orderSplit.Panel2.Controls.Add(this.itemsPanel);
-            this.orderSplit.Size = new System.Drawing.Size(150, 100);
-            this.orderSplit.SplitterDistance = 71;
+            this.orderSplit.Size = new System.Drawing.Size(1172, 591);
+            this.orderSplit.SplitterDistance = 419;
             this.orderSplit.TabIndex = 0;
             // 
             // dgvOrders
@@ -484,10 +486,10 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvOrders.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvOrders.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(29)))), ((int)(((byte)(43)))));
             this.dgvOrders.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
-            this.dgvOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.White;
+            this.dgvOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dgvOrders.ColumnHeadersHeight = 30;
             this.dgvOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvOrders.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -500,7 +502,7 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvOrders.RowHeadersWidth = 51;
             this.dgvOrders.RowTemplate.Height = 28;
             this.dgvOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvOrders.Size = new System.Drawing.Size(150, 71);
+            this.dgvOrders.Size = new System.Drawing.Size(1172, 419);
             this.dgvOrders.TabIndex = 0;
             this.dgvOrders.SelectionChanged += new System.EventHandler(this.dgvOrders_SelectionChanged);
             // 
@@ -513,7 +515,7 @@ namespace SportsHub.Forms.ShopOwner
             this.itemsPanel.Location = new System.Drawing.Point(0, 0);
             this.itemsPanel.Name = "itemsPanel";
             this.itemsPanel.Padding = new System.Windows.Forms.Padding(8);
-            this.itemsPanel.Size = new System.Drawing.Size(150, 25);
+            this.itemsPanel.Size = new System.Drawing.Size(1172, 168);
             this.itemsPanel.TabIndex = 0;
             // 
             // dgvOrderItems
@@ -524,10 +526,10 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvOrderItems.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvOrderItems.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(29)))), ((int)(((byte)(43)))));
             this.dgvOrderItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
-            this.dgvOrderItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.White;
+            this.dgvOrderItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dgvOrderItems.ColumnHeadersHeight = 30;
             this.dgvOrderItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvOrderItems.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -540,7 +542,7 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvOrderItems.RowHeadersWidth = 51;
             this.dgvOrderItems.RowTemplate.Height = 28;
             this.dgvOrderItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvOrderItems.Size = new System.Drawing.Size(134, 0);
+            this.dgvOrderItems.Size = new System.Drawing.Size(1156, 122);
             this.dgvOrderItems.TabIndex = 0;
             // 
             // lblItems
@@ -552,7 +554,7 @@ namespace SportsHub.Forms.ShopOwner
             this.lblItems.Location = new System.Drawing.Point(8, 8);
             this.lblItems.Name = "lblItems";
             this.lblItems.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.lblItems.Size = new System.Drawing.Size(134, 30);
+            this.lblItems.Size = new System.Drawing.Size(1156, 30);
             this.lblItems.TabIndex = 1;
             this.lblItems.Text = "Order Items (Click an order above)";
             this.lblItems.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -641,23 +643,23 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvStock.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvStock.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(29)))), ((int)(((byte)(43)))));
             this.dgvStock.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
-            this.dgvStock.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.White;
+            this.dgvStock.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
             this.dgvStock.ColumnHeadersHeight = 30;
             this.dgvStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvStock.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvStock.EnableHeadersVisualStyles = false;
             this.dgvStock.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(54)))), ((int)(((byte)(77)))));
-            this.dgvStock.Location = new System.Drawing.Point(0, 0);
+            this.dgvStock.Location = new System.Drawing.Point(0, 54);
             this.dgvStock.Name = "dgvStock";
             this.dgvStock.ReadOnly = true;
             this.dgvStock.RowHeadersVisible = false;
             this.dgvStock.RowHeadersWidth = 51;
             this.dgvStock.RowTemplate.Height = 28;
             this.dgvStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvStock.Size = new System.Drawing.Size(240, 150);
+            this.dgvStock.Size = new System.Drawing.Size(1172, 595);
             this.dgvStock.TabIndex = 0;
             // 
             // stockBar
@@ -732,23 +734,23 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvEarnings.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvEarnings.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(29)))), ((int)(((byte)(43)))));
             this.dgvEarnings.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
-            this.dgvEarnings.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.White;
+            this.dgvEarnings.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
             this.dgvEarnings.ColumnHeadersHeight = 30;
             this.dgvEarnings.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvEarnings.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvEarnings.EnableHeadersVisualStyles = false;
             this.dgvEarnings.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(54)))), ((int)(((byte)(77)))));
-            this.dgvEarnings.Location = new System.Drawing.Point(0, 0);
+            this.dgvEarnings.Location = new System.Drawing.Point(0, 56);
             this.dgvEarnings.Name = "dgvEarnings";
             this.dgvEarnings.ReadOnly = true;
             this.dgvEarnings.RowHeadersVisible = false;
             this.dgvEarnings.RowHeadersWidth = 51;
             this.dgvEarnings.RowTemplate.Height = 28;
             this.dgvEarnings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvEarnings.Size = new System.Drawing.Size(240, 150);
+            this.dgvEarnings.Size = new System.Drawing.Size(1172, 423);
             this.dgvEarnings.TabIndex = 0;
             // 
             // summary
@@ -813,23 +815,23 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvOffers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvOffers.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(29)))), ((int)(((byte)(43)))));
             this.dgvOffers.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.White;
-            this.dgvOffers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.White;
+            this.dgvOffers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
             this.dgvOffers.ColumnHeadersHeight = 30;
             this.dgvOffers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvOffers.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvOffers.EnableHeadersVisualStyles = false;
             this.dgvOffers.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(54)))), ((int)(((byte)(77)))));
-            this.dgvOffers.Location = new System.Drawing.Point(0, 0);
+            this.dgvOffers.Location = new System.Drawing.Point(0, 76);
             this.dgvOffers.Name = "dgvOffers";
             this.dgvOffers.ReadOnly = true;
             this.dgvOffers.RowHeadersVisible = false;
             this.dgvOffers.RowHeadersWidth = 51;
             this.dgvOffers.RowTemplate.Height = 28;
             this.dgvOffers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvOffers.Size = new System.Drawing.Size(240, 150);
+            this.dgvOffers.Size = new System.Drawing.Size(1172, 573);
             this.dgvOffers.TabIndex = 0;
             // 
             // offerBar
@@ -955,10 +957,10 @@ namespace SportsHub.Forms.ShopOwner
             this.dgvReviews.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvReviews.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(29)))), ((int)(((byte)(43)))));
             this.dgvReviews.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.White;
-            this.dgvReviews.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(43)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.White;
+            this.dgvReviews.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
             this.dgvReviews.ColumnHeadersHeight = 30;
             this.dgvReviews.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvReviews.Dock = System.Windows.Forms.DockStyle.Fill;

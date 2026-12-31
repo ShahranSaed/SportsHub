@@ -986,5 +986,15 @@ VALUES (@ProductId, @Title, @Discount, SYSDATETIME(), DATEADD(DAY, 14, SYSDATETI
         {
 
         }
+
+        private void txtDescription_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblShop_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

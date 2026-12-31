@@ -318,5 +318,15 @@ VALUES (@OwnerId, @ShopName, @Description, @Address, @Phone, @Email, 0, 1);";
         {
 
         }
+
+        private void lblType_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblEmail_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
